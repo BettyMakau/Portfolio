@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Betty Makau – Data Engineer in Kenya | SQL Server, PostgreSQL, Power BI</title>
+<meta name="claude:search" content="A personal portfolio website for a data engineer, data analyst and full-stack developer, built as an explorable 3D data world on a light background. Visitors take a guided tour between stations such as a warehouse, a data pipeline, a dashboard wall with animated charts, an app district and a gateway, with a small guide robot and a side panel for each stop. Similar to an interactive developer portfolio or 3D resume site." />
+<meta name="description" content="Betty Makau is a data engineer and data analyst in Kenya building SQL Server and PostgreSQL pipelines, Power BI and Tableau reporting, and full-stack web apps." />
+<meta name="author" content="Betty Makau" />
+<meta name="theme-color" content="#eef2f7" />
+<link rel="canonical" href="%SITE_URL%/" />
+<meta property="og:type" content="profile" />
+<meta property="og:url" content="%SITE_URL%/" />
+<meta property="og:title" content="Betty Makau – Data Engineer" />
+<meta property="og:description" content="Pipelines, reporting and full-stack apps. Take the tour through my 3D data world." />
+<meta property="og:image" content="%SITE_URL%/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "%SITE_URL%/",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Betty Makau",
+    "alternateName": "Betty Mwende",
+    "jobTitle": "Data Analyst (data engineering)",
+    "description": "Data engineer and data analyst building SQL Server and PostgreSQL pipelines, Power BI and Tableau reporting, and full-stack web apps.",
+    "worksFor": { "@type": "Organization", "name": "OnQ" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Dedan Kimathi University of Technology" },
+    "address": { "@type": "PostalAddress", "addressCountry": "KE" },
+    "knowsAbout": ["Data engineering", "ETL pipelines", "SQL Server", "T-SQL", "PostgreSQL", "Power Query", "Python", "Power BI", "DAX", "Tableau", "Power Automate", "Power Apps", "React", "Node.js", "TypeScript", "Docker"],
+    "sameAs": ["https://www.linkedin.com/in/betty-mwende-a09302192", "https://github.com/KenyanBerry_254"]
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{color-scheme:light;--bg:#eef2f7;--soft:#f4f6f9;--line:#e3e7ee;--ink:#191919;--muted:#5d6470;--blue:#257de0;--orange:#f47230;--aqua:#00b894;--yellow:#f2a600;--font:Geist,Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font);overflow:hidden}
+h1,h2,h3,h4{line-height:1.1;margin:0;font-weight:600;letter-spacing:-.015em}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none}
+#tip{position:fixed;pointer-events:none;z-index:60;background:var(--ink);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .12s;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="3D map of Betty's data world. Use the tour buttons or the menu to move between stops."></canvas>
+<div id="labels"></div>
+<div id="tip" role="status"></div>
+
+<style>
+.tag{pointer-events:auto;cursor:pointer;border:1px solid var(--line);background:#fffffff2;border-radius:12px;padding:6px 12px;text-align:center;box-shadow:0 6px 20px #19191914;transition:transform .2s;line-height:1.25}
+.tag:hover{transform:translateY(-2px);border-color:var(--blue)}
+.tag small{display:block;color:var(--blue);font-size:11.5px;font-weight:600}
+.tag b{font-size:14px;font-weight:600;white-space:nowrap}
+.bubble{pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;width:240px;font-size:14px;line-height:1.45;box-shadow:0 10px 30px #1919191c;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.bubble.on{opacity:1;transform:none}
+.bubble small{display:block;color:var(--orange);font-weight:600;font-size:12px}
+@media(max-width:820px){.bubble{width:190px;font-size:13px}.tag b{font-size:12.5px}.tag small{font-size:10.5px}}
+</style>
+
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:20px;padding:12px clamp(14px,3vw,32px);background:linear-gradient(#eef2f7f0,#eef2f700)}
+header .me{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+header .me i{width:12px;height:12px;border-radius:3px;background:var(--blue);box-shadow:8px 0 0 var(--orange);margin-right:8px}
+header nav{display:flex;gap:4px}
+header nav a{color:var(--muted);text-decoration:none;font-size:14.5px;padding:8px 12px;border-radius:99px}
+header nav a:hover{color:var(--ink)}
+header nav a.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px #19191912}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+.iconbtn:hover{border-color:var(--ink)}
+.cv{background:var(--ink);color:#fff;text-decoration:none;border-radius:12px;padding:0 14px;height:40px;display:inline-flex;align-items:center;font-size:14px;font-weight:600}
+@media(max-width:1080px){header nav{display:none}}
+</style>
+<header>
+  <a class="me" href="#" id="homeLink"><i></i>Betty Makau</a>
+  <nav id="nav" aria-label="Sections">
+    <a href="#about">About</a><a href="#engineering">Data engineering</a><a href="#analytics">Analytics</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+  </nav>
+  <button class="iconbtn" id="pause" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion"><svg width="14" height="14" viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg></button>
+  <a class="cv" href="profile.html">Summary</a>
+</header>
+
+<style>
+#hero{position:fixed;z-index:10;left:0;top:0;bottom:0;width:min(640px,100%);padding:110px clamp(18px,4vw,56px) 120px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#eef2f7 0,#eef2f7e6 55%,#eef2f700);pointer-events:none;transition:opacity .5s,transform .5s}
+#hero>*{pointer-events:auto}
+#hero.away{opacity:0;transform:translateX(-30px);pointer-events:none}
+#hero.away>*{pointer-events:none}
+#hero .kicker{color:var(--blue);font-weight:600;margin:0 0 10px;font-size:15px}
+#hero h1{font-size:clamp(42px,6vw,68px);font-weight:700;letter-spacing:-.03em}
+#hero .role{font-size:clamp(22px,2.6vw,30px);margin:12px 0 16px;color:var(--muted);min-height:1.3em}
+#hero .role b{color:var(--blue);font-weight:600;border-right:2px solid var(--blue);padding-right:3px}
+#hero .sum{color:#3d434c;font-size:16.5px;max-width:520px;margin:0 0 18px}
+.creds{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.creds li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 12px;font-size:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px;border:0;cursor:pointer}
+.btn.main{background:var(--blue);color:#fff}.btn.main:hover{background:#1c69c2}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:#fff}.btn.ghost:hover{border-color:var(--ink)}
+@media(max-width:820px){#hero{width:100%;justify-content:flex-start;padding-top:84px;background:linear-gradient(#eef2f7 0,#eef2f7e8 48%,#eef2f700 64%)}#hero .sum{font-size:15px}.creds{display:none}}
+</style>
+<section id="hero" aria-label="Introduction">
+  <p class="kicker">Karibu · Welcome to my data world</p>
+  <h1>Betty Makau</h1>
+  <p class="role">I am a <b id="role">data engineer</b></p>
+  <p class="sum">I build the pipelines that move data out of messy systems into clean, reliable models, then turn it into the reports, apps and automations people use every day. I work with stakeholders from the first requirement to production.</p>
+  <ul class="creds">
+    <li>Mid-level Data Analyst, OnQ · data engineering in production</li>
+    <li>BSc Electrical &amp; Electronics Engineering, DeKUT</li>
+    <li>4 full-stack and AI projects on GitHub</li>
+  </ul>
+  <div class="cta">
+    <button class="btn main" id="startTour" type="button">Start the tour</button>
+    <a class="btn ghost" href="profile.html">For recruiters: one-page summary</a>
+  </div>
+</section>
+
+<style>
+#panel{position:fixed;z-index:15;top:72px;right:clamp(10px,2vw,24px);bottom:92px;width:min(500px,44vw);background:#fffffff5;border:1px solid var(--line);border-radius:22px;box-shadow:0 20px 60px #19191924;overflow:hidden;display:flex;flex-direction:column;transform:translateX(calc(100% + 40px));transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+#panel.open{transform:none}
+#panel .x{position:absolute;top:14px;right:14px;z-index:2}
+#panel .scroll{overflow-y:auto;padding:30px 30px 36px;overscroll-behavior:contain}
+.pane .kick{color:var(--blue);font-weight:600;font-size:14px;margin:0 0 8px}
+.pane h2{font-size:clamp(26px,2.6vw,34px);margin:0 44px 12px 0}
+.pane p{color:#3d434c;margin:0 0 14px}
+.pane h3{font-size:18px;margin:26px 0 12px}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:16px 0}
+.box ul{margin:0;padding-left:18px;display:grid;gap:8px;color:#3d434c}
+.box ul b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12.5px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:820px){#panel{top:auto;left:8px;right:8px;bottom:84px;width:auto;height:min(56vh,560px);border-radius:20px;transform:translateY(calc(100% + 100px))}#panel .scroll{padding:22px 20px 28px}}
+</style>
+<aside id="panel" aria-live="polite">
+  <button class="iconbtn x" id="closePanel" type="button" aria-label="Close panel"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="2"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+  <div class="scroll" id="panelScroll">
+
+<style>
+.donutrow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.areas{display:grid;gap:10px}
+.area{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;font-size:14px}
+.area i{width:12px;height:12px;border-radius:3px;margin-top:5px}
+.area p{margin:0;color:var(--muted);font-size:13px}
+@media(max-width:420px){.donutrow{grid-template-columns:minmax(0,1fr)}.donutrow svg{max-width:170px;margin:0 auto}}
+</style>
+<article class="pane" id="about" data-stop="about" hidden>
+  <p class="kick">About · The Warehouse</p>
+  <h2>I make data reliable, then make it useful</h2>
+  <p>I'm a Mid-level Data Analyst at OnQ, where I develop data solutions for every client and operations division: pipelines, reports, apps and data-driven automations. Most of that work is data engineering, from SQL and Power Query pipelines to fixing data at the source when something breaks in production.</p>
+  <p>I start with people. I gather and document requirements with business stakeholders, then own the build from the database up, and stay on it through operational standups and follow-ups.</p>
+  <div class="box"><h4 style="margin-bottom:10px">What I do</h4><ul>
+    <li><b>Data engineering:</b> SQL Server and PostgreSQL (T-SQL, PG-SQL), Power Query (M) pipelines, stored procedures, Python automation</li>
+    <li><b>Automation:</b> Power Automate flows and Power Apps across the Power Platform</li>
+    <li><b>Analytics:</b> Power BI and DAX, plus Tableau workbooks I publish and maintain on Tableau Server and Tableau Online</li>
+    <li><b>AI:</b> LLMs in my day-to-day data work and in my own projects</li>
+    <li><b>Full stack:</b> React, Node.js, TypeScript, Flask and Docker apps backed by PostgreSQL</li>
+  </ul></div>
+  <h3>Toolkit</h3>
+  <div class="donutrow"><svg class="chart" id="toolDonut" viewBox="0 0 200 200" aria-label="Donut chart of tools by area"></svg><div class="areas" id="areas"></div></div>
+</article>
+
+<style>
+.stagelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 4px}
+.stagelist div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--muted)}
+.stagelist b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:15px;margin-bottom:2px}
+.stagelist b i{width:22px;height:22px;border-radius:7px;color:#fff;font-style:normal;font-size:12px;display:grid;place-items:center}
+.case{border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;display:grid;gap:8px}
+.case .top{display:flex;gap:10px;align-items:center}
+.case .top i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:14px}
+.case h4{font-size:16.5px;line-height:1.25}
+.case dl{margin:0;display:grid;gap:4px}
+.case dt{font-size:12.5px;font-weight:600;color:var(--blue)}
+.case dd{margin:0 0 4px;color:#3d434c;font-size:14.5px}
+.bars{display:grid;gap:12px;margin-bottom:14px}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:13.5px}
+.bar b{font-weight:500}
+.bar span{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.bar .track{height:26px;background:var(--soft);border-radius:7px;display:flex;gap:2px;overflow:hidden}
+.bar .seg{flex:0 0 0;display:grid;place-items:center;font-size:12px;font-weight:600;overflow:hidden;transition:flex-basis .8s cubic-bezier(.2,.8,.2,1)}
+.bar .seg.on{flex-basis:calc(25% - 2px)}
+.bar .none{font-style:normal;font-size:12.5px;color:var(--muted);align-self:center;padding-left:10px;white-space:nowrap}
+</style>
+<article class="pane" id="engineering" data-stop="engineering" hidden>
+  <p class="kick">Data engineering · The Pipeline</p>
+  <h2>I build the pipelines behind the reports</h2>
+  <p>Most of my work happens before anyone sees a chart: pulling data out of different systems, reshaping it, and keeping it correct in production.</p>
+  <div class="stagelist">
+    <div><b><i style="background:var(--blue)">1</i>Ingest</b>SQL Server, PostgreSQL, SharePoint, JSON logs, M-Pesa Daraja API</div>
+    <div><b><i style="background:#d65a1c">2</i>Transform</b>Power Query (M), T-SQL, PG-SQL, stored procedures, Python</div>
+    <div><b><i style="background:#008f73">3</i>Model</b>Power BI models and DAX, Tableau, reporting tables</div>
+    <div><b><i style="background:#b27a00">4</i>Apps</b>React, Node.js, Flask, Power Apps, Power Automate</div>
+  </div>
+  <h3>In production</h3>
+  <div id="cases"></div>
+  <div class="box">
+    <h4>Most of my production work is data engineering</h4>
+    <p style="font-size:13.5px;color:var(--muted);margin:2px 0 14px">Pipeline stages each example above touched</p>
+    <div class="bars" id="bars"></div>
+    <div class="legend" id="barsLeg"></div>
+  </div>
+</article>
+
+<style>
+.wcard{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;padding:14px 16px;margin:10px 0}
+.wcard h4{font-size:16px;margin-bottom:4px}
+.wcard p{font-size:14.5px;margin:0 0 10px}
+.note{font-size:13px;color:var(--muted)}
+</style>
+<article class="pane" id="analytics" data-stop="analytics" hidden>
+  <p class="kick">Analytics · The Dashboard Wall</p>
+  <h2>Clean data, turned into decisions</h2>
+  <p>Reports and dashboards that clients and operations teams actually open, built on the pipelines next door and documented so the next person can trust them.</p>
+  <p class="note">The 3D wall in the world is a pipeline-monitoring example with sample data: rows loaded per week, data quality against target, and rows by source. Hover it.</p>
+  <h3>At work</h3>
+  <div id="work"></div>
+</article>
+
+<style>
+.langrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px;margin:4px 0 6px}
+.repo{display:block;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+.repo:hover{border-color:var(--blue);transform:translateY(-2px)}
+.repo h4{font-size:17px;margin-bottom:4px}
+.repo p{font-size:14.5px;margin:0 0 10px}
+.repo .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:10px}
+.repo .meta span{display:inline-flex;align-items:center;gap:6px}
+.repo .meta i{width:10px;height:10px;border-radius:50%}
+.repo .meta u{text-decoration:none;color:var(--blue);font-weight:500}
+</style>
+<article class="pane" id="projects" data-stop="projects" hidden>
+  <p class="kick">Projects · The App District</p>
+  <h2>Four apps, each with its own database</h2>
+  <p>Personal builds where I own everything from the schema to the screen. Each building in the district opens its repo.</p>
+  <div class="langrow"><svg class="chart" id="langPie" viewBox="0 0 120 120" aria-label="Pie chart of repository languages"></svg><div><h4 style="font-size:14px;font-weight:500;color:var(--muted);margin-bottom:6px">Repo languages</h4><div class="legend" id="langLeg" style="flex-direction:column"></div></div></div>
+  <div id="repos"></div>
+</article>
+
+<style>
+.tl{list-style:none;margin:10px 0 0;padding:0 0 0 26px;position:relative}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;border-radius:2px;background:linear-gradient(var(--blue),var(--orange))}
+.tl li{position:relative;margin:0 0 22px}
+.tl li::before{content:"";position:absolute;left:-25px;top:4px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.tl li:last-child::before{border-color:var(--orange)}
+.tl b{display:block;font-size:20px}
+.tl span{color:#3d434c;font-size:15px}
+</style>
+<article class="pane" id="journey" data-stop="journey" hidden>
+  <p class="kick">Journey · The Timeline Road</p>
+  <h2>From circuits to data pipelines</h2>
+  <p>An engineering degree taught me systems thinking. Data work taught me what people actually need from systems.</p>
+  <ol class="tl" id="tl"></ol>
+</article>
+
+<style>
+.contacts{display:grid;gap:10px;margin:18px 0}
+.contacts a{display:flex;flex-direction:column;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink)}
+.contacts a:hover{border-color:var(--blue)}
+.contacts small{color:var(--muted);font-size:12.5px}
+.contacts b{font-weight:500;overflow-wrap:anywhere}
+</style>
+<article class="pane" id="contact" data-stop="contact" hidden>
+  <p class="kick">Contact · The Gateway</p>
+  <h2>Have data that needs a pipeline, a dashboard or an app?</h2>
+  <p>I'm looking for data engineering roles, and I'm also open to analytics and full-stack work and freelance builds. Email or LinkedIn is the quickest way to reach me.</p>
+  <div class="contacts">
+    <a href="mailto:bettymwende97@gmail.com"><small>Email</small><b>bettymwende97@gmail.com</b></a>
+    <a href="https://www.linkedin.com/in/betty-mwende-a09302192" target="_blank" rel="noopener"><small>LinkedIn</small><b>linkedin.com/in/betty-mwende</b></a>
+    <a href="https://github.com/KenyanBerry_254" target="_blank" rel="noopener"><small>GitHub</small><b>github.com/KenyanBerry_254</b></a>
+  </div>
+  <a class="btn ghost" href="profile.html">Read the one-page summary</a>
+</article>
+
+  </div>
+</aside>
+
+<style>
+#tour{position:fixed;z-index:25;left:50%;bottom:18px;translate:-50% 0;display:flex;align-items:center;gap:6px;background:#fffffff2;border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 10px 30px #1919191a}
+#tour button{border:0;background:none;cursor:pointer;min-width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+#tour button:hover{background:var(--soft)}
+#tour .now{min-width:190px;padding:0 10px;text-align:center;font-size:14.5px;font-weight:500;white-space:nowrap}
+#tour .now em{font-style:normal;color:var(--muted);margin-right:6px;font-variant-numeric:tabular-nums}
+#tour .ov{display:flex;gap:6px;padding:0 12px;font-size:14px;color:var(--blue);font-weight:500}
+#hint{position:fixed;z-index:5;left:50%;bottom:88px;translate:-50% 0;font-size:13px;color:var(--muted);white-space:nowrap;transition:opacity .4s}
+@media(max-width:820px){#tour .now{min-width:0;max-width:44vw;overflow:hidden;text-overflow:ellipsis}#tour .ov span{display:none}#hint{display:none}}
+</style>
+<nav id="tour" aria-label="Guided tour">
+  <button type="button" id="restart" aria-label="Start over" title="Start over"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 8a5.5 5.5 0 1 0 1.6-3.9M2.5 2v3h3"/></svg></button>
+  <button type="button" id="prev" aria-label="Previous stop" title="Previous stop"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3L5 8l5 5"/></svg></button>
+  <div class="now" id="now">Start the tour</div>
+  <button type="button" id="next" aria-label="Next stop" title="Next stop"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg></button>
+  <button type="button" class="ov" id="overview" aria-label="See the whole world"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><circle cx="9" cy="9" r="2.2"/><circle cx="3" cy="4" r="1.6"/><circle cx="15" cy="4" r="1.6"/><circle cx="3" cy="14" r="1.6"/><circle cx="15" cy="14" r="1.6"/></svg><span>Overview</span></button>
+</nav>
+<p id="hint">Drag to look around · scroll or ← → to tour · O for the overview</p>
+
+<style>
+/* Without WebGL: show everything as a normal page */
+body.flat{overflow:auto}
+body.flat #world,body.flat #labels,body.flat #tour,body.flat #hint,body.flat #panel .x{display:none}
+body.flat #hero{position:static;width:auto;padding:100px clamp(18px,5vw,64px) 40px;background:none}
+body.flat #panel{position:static;transform:none;width:auto;margin:0 clamp(12px,5vw,64px) 40px;box-shadow:none;border-radius:20px}
+body.flat .pane{display:block!important;margin-bottom:48px}
+</style>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
