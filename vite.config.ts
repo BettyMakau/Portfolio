@@ -3,7 +3,7 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 import { resolve } from 'node:path';
 
 // Change this to your real domain once you have it (used for SEO tags, sitemap and robots.txt).
-const SITE_URL = process.env.SITE_URL || 'https://bettymakau.com';
+const SITE_URL = process.env.SITE_URL || 'https://bettymakau.dev';
 
 const seo = (): Plugin => ({
   name: 'seo',

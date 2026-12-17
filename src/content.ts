@@ -1,7 +1,7 @@
 // All the words and data the site shows. Edit here; the page, charts and tour update themselves.
 
 export const C = { blue: '#257de0', orange: '#f47230', aqua: '#00b894', yellow: '#f2a600', ink: '#191919', muted: '#5d6470', line: '#e3e7ee', soft: '#f4f6f9' };
-export const GH = 'https://github.com/KenyanBerry_254';
+export const GH = 'https://github.com/BettyMakau';
 
 export const roles = ['Data Engineer', 'Data Analyst', 'Full-stack Developer', 'Pipeline Architect'];
 
