@@ -36,7 +36,7 @@ export function createWorld(canvas: HTMLCanvasElement, labelLayer: HTMLElement, 
   const small = window.matchMedia('(max-width: 820px)').matches;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.5 : 2));
-  renderer.setClearColor('#eef2f7');
+  renderer.setClearColor('#c8d4de');
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -45,7 +45,7 @@ export function createWorld(canvas: HTMLCanvasElement, labelLayer: HTMLElement, 
   const labels = new CSS2DRenderer({ element: labelLayer });
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog('#eef2f7', 55, 120);
+  scene.fog = new THREE.Fog('#c8d4de', 55, 120);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 300);
   camera.position.set(30, 22, 34);
 
@@ -60,7 +60,7 @@ export function createWorld(canvas: HTMLCanvasElement, labelLayer: HTMLElement, 
   scene.add(sun);
 
   // Ground and grid
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), mat('#f3f6fa', { roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(260, 260), mat('#bccad6', { roughness: 1 }));
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
   scene.add(ground);
