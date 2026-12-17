@@ -2,6 +2,8 @@ import { defineConfig, type Plugin } from 'vite';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { resolve } from 'node:path';
 
+import { cloudflare } from "@cloudflare/vite-plugin";
+
 // Change this to your real domain once you have it (used for SEO tags, sitemap and robots.txt).
 const SITE_URL = process.env.SITE_URL || 'https://bettymakau.dev';
 
@@ -26,7 +28,7 @@ const seo = (): Plugin => ({
 
 // `npm run build` makes the site for hosting. `npm run build:single` inlines everything into one HTML file for previews.
 export default defineConfig(({ mode }) => ({
-  plugins: [seo(), ...(mode === 'single' ? [viteSingleFile()] : [])],
+  plugins: [seo(), ...(mode === 'single' ? [viteSingleFile()] : []), cloudflare()],
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 700,
