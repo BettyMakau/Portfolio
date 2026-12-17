@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { C, stops, repos, sample, GH, type StopId } from './content';
+import { C, stops, repos, sample, GH, langColor, type StopId } from './content';
 
 export type View = StopId | 'overview' | 'home';
 type Tip = (text: string | null, x?: number, y?: number) => void;
@@ -256,13 +256,21 @@ export function createWorld(canvas: HTMLCanvasElement, labelLayer: HTMLElement, 
   // ---------- Projects: the app district (one building per repo) ----------
   {
     const g = stationGroups.projects;
-    const spots = [new THREE.Vector3(-1.7, 0, -1.5), new THREE.Vector3(1.7, 0, -1.6), new THREE.Vector3(-1.6, 0, 1.6), new THREE.Vector3(1.8, 0, 1.4)];
-    const heights = [3.0, 4.2, 2.2, 3.4];
+    // lay the buildings out in a grid that fits the platform, however many repos there are
+    const n = repos.length;
+    const cols = Math.ceil(Math.sqrt(n));
+    const rows = Math.ceil(n / cols);
+    const size = cols <= 2 ? 2.0 : cols === 3 ? 1.45 : 1.1; // building footprint
+    const gap = size * 1.7;
+    const heightCycle = [3.0, 4.2, 2.2, 3.4, 2.6, 3.8];
     repos.forEach((r, i) => {
-      const h = heights[i];
-      const col = r.lang === 'TypeScript' ? C.orange : C.blue;
+      const h = heightCycle[i % heightCycle.length] * (size / 2);
+      const col = langColor(r.lang);
+      const cx = (i % cols) - (cols - 1) / 2;
+      const cz = Math.floor(i / cols) - (rows - 1) / 2;
       const bld = new THREE.Group();
-      bld.position.copy(spots[i]);
+      bld.position.set(cx * gap, 0, cz * gap);
+      bld.scale.set(size / 2, 1, size / 2);
       const body = new THREE.Mesh(new RoundedBoxGeometry(2.0, h, 2.0, 4, 0.18), WHITE);
       body.position.y = 0.4 + h / 2;
       body.userData = { url: `${GH}/${r.name}`, tip: `${r.name.replace(/-/g, ' ')} · open on GitHub` };

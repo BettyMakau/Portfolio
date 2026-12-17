@@ -1,4 +1,4 @@
-import { C, GH, roles, stops, repos, areas, cases, work, journey, pipelineStages, type StopId } from './content';
+import { C, GH, langColor, countWord, roles, stops, repos, areas, cases, work, journey, pipelineStages, type StopId } from './content';
 import { donut, stackedBars, esc } from './charts';
 import { createWorld, type View } from './world';
 
@@ -31,18 +31,22 @@ $('cases').innerHTML = cases
 $('work').innerHTML = work
   .map((w) => `<div class="wcard" style="border-left-color:${w.c}"><h4>${esc(w.name)}</h4><p>${esc(w.text)}</p><ul class="chips">${w.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>`)
   .join('');
-const langColor = { Python: C.blue, TypeScript: C.orange };
 $('repos').innerHTML = repos
   .map(
     (r) => `<a class="repo" href="${GH}/${r.name}" target="_blank" rel="noopener"><h4>${esc(r.name.replace(/-/g, ' '))}</h4><p>${esc(r.text)}</p>
       <ul class="chips">${r.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-      <div class="meta"><span><i style="background:${langColor[r.lang]}"></i>${r.lang}</span><u>View on GitHub →</u></div></a>`,
+      <div class="meta"><span><i style="background:${langColor(r.lang)}"></i>${r.lang}</span><u>View on GitHub →</u></div></a>`,
   )
   .join('');
 $('tl').innerHTML = journey.map((j) => `<li><b>${esc(j.when)}</b><span>${esc(j.what)}</span></li>`).join('');
 const totalTools = areas.reduce((s, a) => s + a.tools.length, 0);
 $('areas').innerHTML = areas.map((a) => `<div class="area"><i style="background:${a.color}"></i><div><b>${a.name}</b><p>${a.tools.map(esc).join(' · ')}</p></div><b>${a.tools.length}</b></div>`).join('');
-const langs = (['Python', 'TypeScript'] as const).map((l) => ({ label: l, value: repos.filter((r) => r.lang === l).length, color: langColor[l] }));
+const langs = [...new Set(repos.map((r) => r.lang))].map((l) => ({ label: l, value: repos.filter((r) => r.lang === l).length, color: langColor(l) }));
+// project counts in the page text follow the repos list
+document.querySelectorAll<HTMLElement>('[data-repo-count]').forEach((e) => {
+  const w = countWord(repos.length);
+  e.textContent = e.dataset.repoCount === 'cap' ? w[0].toUpperCase() + w.slice(1) : e.dataset.repoCount === 'num' ? String(repos.length) : w;
+});
 $('langLeg').innerHTML = langs.map((l) => `<span><i style="background:${l.color}"></i>${l.label} · ${l.value} repo${l.value > 1 ? 's' : ''}</span>`).join('');
 
 // charts play the first time their panel opens

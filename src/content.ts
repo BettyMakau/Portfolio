@@ -10,13 +10,19 @@ export const stops = [
   { id: 'about', label: 'About', place: 'The Warehouse', bot: "Hi, I'm Byte! Every pipeline in Betty's world ends here, in the warehouse. Start with who she is." },
   { id: 'engineering', label: 'Data engineering', place: 'The Pipeline', bot: 'This is where raw data gets cleaned and shaped. Most of her production work happens right here.' },
   { id: 'analytics', label: 'Analytics', place: 'The Dashboard Wall', bot: 'Clean data turns into reports people actually open. Hover the charts!' },
-  { id: 'projects', label: 'Projects', place: 'The App District', bot: 'Four apps, each with its own database. Click a building to see it on GitHub.' },
+  { id: 'projects', label: 'Projects', place: 'The App District', bot: 'Every building is an app with its own database. Click one to see it on GitHub.' },
   { id: 'journey', label: 'Journey', place: 'The Timeline Road', bot: 'From circuits to data pipelines, one milestone at a time.' },
   { id: 'contact', label: 'Contact', place: 'The Gateway', bot: 'Every good API has a gateway. This one reaches Betty.' },
 ] as const;
 export type StopId = (typeof stops)[number]['id'];
 
-export type Repo = { name: string; text: string; lang: 'Python' | 'TypeScript'; tags: string[] };
+// `lang` is the repo's main language as GitHub shows it. Add a colour below for any new language.
+export type Repo = { name: string; text: string; lang: string; tags: string[] };
+export const langColors: Record<string, string> = { Python: C.blue, TypeScript: C.orange, JavaScript: C.yellow, SQL: C.aqua };
+export const langColor = (lang: string) => langColors[lang] ?? C.muted;
+
+// Spells out small counts ("four") so sentences read naturally.
+export const countWord = (n: number) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? String(n);
 export const repos: Repo[] = [
   { name: 'Event-Ticketing-System', lang: 'Python', tags: ['Python', 'PostgreSQL', 'M-Pesa Daraja', 'WhatsApp'],
     text: 'Automated event ticketing: takes payment through the Safaricom M-Pesa Daraja API, generates a QR-code ticket and delivers it on WhatsApp.' },
@@ -72,7 +78,7 @@ export const journey = [
   { when: '2020', what: 'BSc Electrical & Electronics Engineering, Dedan Kimathi University of Technology' },
   { when: '2024', what: 'Joined OnQ as a Data Analyst, building pipelines and reports for the QMeter quality platform' },
   { when: 'Promoted', what: 'Mid-level Data Analyst: data solutions, automations and production data fixes across all clients and operations divisions' },
-  { when: '2026', what: 'Shipped four public full-stack and AI projects on GitHub' },
+  { when: '2026', what: 'Shipping public full-stack and AI projects on GitHub' },
 ];
 
 // Sample data for the 3D dashboard wall (labelled as sample on the page)
